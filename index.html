@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="챗GPT 프롬프트, AI 콘텐츠 제작, GEO, AI 윤리, 업무자동화를 실습으로 배우는 메타바이브 대표 김선숙 메타지니쌤. 기관·기업·시니어 맞춤 AI 강의와 1:1 자문을 안내합니다.">
+<meta name="theme-color" content="#070b1e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="메타바이브(MetaVibe)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="메타바이브(MetaVibe) | 김선숙 메타지니쌤 — AI 교육·콘텐츠·업무자동화">
+<meta property="og:description" content="챗GPT 프롬프트, AI 콘텐츠, GEO, AI 윤리를 실습으로 배우는 메타바이브(구:메타메신저아카데미) 대표 김선숙 메타지니쌤의 교육 프로그램과 강의 문의 안내">
+<meta property="og:image" content="https://metagn33.github.io/metavibe/assets/og-metavibe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:url" content="https://metagn33.github.io/metavibe/">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI를 쉽게, 내 일의 힘으로 — 김선숙 메타지니쌤 · 메타바이브 대표">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="메타바이브(MetaVibe) | 김선숙 메타지니쌤 — AI 교육·콘텐츠·업무자동화">
+<meta name="twitter:description" content="챗GPT 프롬프트, AI 콘텐츠, GEO, AI 윤리를 실습으로 배우는 메타바이브(구:메타메신저아카데미) 대표 김선숙 메타지니쌤의 교육 프로그램과 강의 문의 안내">
+<meta name="twitter:image" content="https://metagn33.github.io/metavibe/assets/og-metavibe.jpg">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="canonical" href="https://metagn33.github.io/metavibe/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"김선숙","alternateName":"메타지니쌤","jobTitle":"메타바이브 대표 · AI 융합 전문강사","email":"metajynii@gmail.com","address":{"@type":"PostalAddress","addressLocality":"경기도 군포시","addressCountry":"KR"},"worksFor":{"@type":"Organization","name":"메타바이브(구:메타메신저아카데미)"},"knowsAbout":["생성형 AI 교육","챗GPT 프롬프트","AI 콘텐츠 제작","GEO","AI 윤리","업무 자동화","중장년·시니어 디지털 교육"],"url":"https://metagn33.github.io/metavibe/","image":"https://metagn33.github.io/metavibe/assets/kim-seonsuk.jpg","sameAs":["https://www.youtube.com/@metagenieAI_CUBE","https://www.tiktok.com/@metagenie","https://blog.naver.com/rla21tjstnr","https://www.instagram.com/metagn_ssam","https://litt.ly/33meta","https://open.kakao.com/o/gmFKPGse","https://pf.kakao.com/_xaQjYb/chat"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Book","name":"AI 비서를 고용했습니다","alternateName":"전화·예약·브리핑·원고까지, 혼자 일하는 사람의 24시간 비서 사용기","author":{"@type":"Person","name":"김선숙"},"inLanguage":"ko","numberOfPages":251,"bookFormat":"https://schema.org/EBook","datePublished":"2026-12-28","publisher":{"@type":"Organization","name":"메타바이브"},"description":"전화·예약·브리핑·원고까지 대신하는 AI 비서를 직접 세팅하고 쓰는 과정을 담은 실전 안내서. 4부 20장, 251쪽."}
+</script>
+<title>메타바이브(MetaVibe) | 김선숙 메타지니쌤 — AI 교육·콘텐츠·업무자동화</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b1e; --bg2:#0b1130; --panel:#111838; --panel2:#151e47;
+  --ink:#f4f6ff; --mut:#aab3d6; --mut2:#7e88b3;
+  --lav:#c9a7ff; --vio:#8b5cf6; --cyan:#7dd3fc; --gold:#f3d08a; --pink:#f0a6ff;
+  --line:rgba(170,180,230,.16); --line2:rgba(201,167,255,.35);
+  --cream:#f4f1e6; --cream-ink:#101736;
+  --grad:linear-gradient(92deg,#d8b4fe 0%,#a78bfa 38%,#7dd3fc 100%);
+  --r:22px; --nav-h:72px;
+  --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;
+  padding-bottom:var(--bottom-pad);
+}
+::selection{background:var(--vio);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+img,video{max-width:100%;display:block}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:12px;top:calc(var(--nav-h) + 12px);width:1px;height:1px;overflow:hidden;white-space:nowrap;background:#fff;color:#000;z-index:200;border-radius:12px;font-weight:800}
+.skip:focus{width:auto;height:auto;padding:12px 18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+
+/* ---------- progress + nav ---------- */
+#progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:var(--grad);z-index:120;box-shadow:0 0 14px rgba(167,139,250,.8)}
+header{position:fixed;inset:0 0 auto 0;z-index:110;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:linear-gradient(180deg,rgba(7,11,30,.88),rgba(7,11,30,.68));border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:var(--nav-h)}
+.brand{display:flex;align-items:center;gap:12px;min-height:48px;margin-right:auto}
+.brand .mark{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;
+  font-weight:900;font-size:22px;color:#141033;box-shadow:0 8px 24px rgba(139,92,246,.45);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover .mark{transform:rotate(-8deg) scale(1.08)}
+.brand b{font-size:16.5px;letter-spacing:-.02em;display:block;line-height:1.25}
+.brand small{font-size:9.5px;letter-spacing:.24em;color:var(--mut);font-weight:700}
+.nav nav{display:flex;gap:4px}
+.nav nav a{padding:11px 13px;border-radius:99px;font-weight:700;font-size:15px;color:#dfe4ff;position:relative;transition:.25s}
+.nav nav a:hover{background:rgba(167,139,250,.16);color:#fff;transform:translateY(-1px)}
+.nav nav a.active{background:rgba(167,139,250,.22);color:#fff;box-shadow:inset 0 0 0 1px var(--line2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;border-radius:16px;
+  padding:15px 26px;font-size:16px;position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s,background .22s;min-height:54px;text-align:center}
+.btn:active{transform:scale(.965)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translate(3px,-3px)}
+.btn-primary{background:var(--grad);color:#17113a;box-shadow:0 14px 36px rgba(139,92,246,.42)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(139,92,246,.55)}
+.btn-primary::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transition:left .6s}
+.btn-primary:hover::after{left:130%}
+.btn-ghost{border:1px solid var(--line2);color:#fff;background:rgba(255,255,255,.03)}
+.btn-ghost:hover{transform:translateY(-3px);background:rgba(167,139,250,.16);border-color:var(--lav)}
+.btn-nav{padding:11px 20px;min-height:46px;border-radius:99px;border:1px solid var(--line2);color:var(--lav);font-size:15px}
+.btn-nav:hover{background:var(--grad);color:#17113a;border-color:transparent;transform:translateY(-2px)}
+#menuBtn{display:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line2);font-size:20px}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:10px 20px 18px}
+.mobile-menu a{padding:14px 16px;border-radius:14px;font-weight:800;background:rgba(255,255,255,.04)}
+.mobile-menu a:active{background:rgba(167,139,250,.25)}
+header.open .mobile-menu{display:flex}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:calc(var(--nav-h) + 64px) 0 0;overflow:hidden;
+  background:
+   radial-gradient(900px 520px at 88% 8%,rgba(139,92,246,.34),transparent 62%),
+   radial-gradient(760px 480px at 4% 30%,rgba(56,130,246,.20),transparent 60%),
+   radial-gradient(560px 380px at 55% 105%,rgba(240,166,255,.13),transparent 60%),
+   linear-gradient(180deg,#080c22,#0a0f2c 70%,var(--bg))}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(160,175,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(160,175,255,.05) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 75% at 50% 32%,#000 30%,transparent 78%)}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;animation:float 9s ease-in-out infinite}
+.orb1{width:14px;height:14px;background:var(--gold);top:19%;left:6%;box-shadow:0 0 26px var(--gold)}
+.orb2{width:9px;height:9px;background:var(--cyan);top:30%;right:8%;box-shadow:0 0 22px var(--cyan);animation-delay:-3s}
+.orb3{width:11px;height:11px;background:var(--pink);top:66%;left:44%;box-shadow:0 0 24px var(--pink);animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.26em;color:var(--lav);text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--grad);border-radius:2px}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(46px,6.4vw,84px);line-height:1.08;letter-spacing:-.035em;font-weight:900;margin:22px 0 24px}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.hero p.lead{font-size:clamp(17px,1.7vw,20px);color:#c6cdee;max-width:34em}
+.hero p.lead b{color:#fff;background:linear-gradient(transparent 62%,rgba(139,92,246,.55) 62%)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 30px}
+.hero-tags{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--mut);font-weight:700;font-size:14.5px}
+.hero-tags span::before{content:"✦ ";color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;max-width:560px}
+.stat{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(255,255,255,.035);backdrop-filter:blur(8px);transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:var(--line2);background:rgba(167,139,250,.1)}
+.stat b{font-size:29px;font-weight:900;letter-spacing:-.02em;display:block;line-height:1.15}
+.stat b em{font-style:normal;color:var(--gold)}
+.stat small{color:var(--mut);font-weight:700;font-size:13px}
+.portrait{position:relative;justify-self:center;width:min(430px,100%)}
+.portrait .ring{position:absolute;inset:-22px;border-radius:999px 999px 34px 34px;border:1.5px dashed rgba(201,167,255,.5);animation:ringPulse 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ringPulse{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.014)}}
+.portrait .frame{position:relative;border-radius:999px 999px 30px 30px;overflow:hidden;border:1px solid var(--line2);background:#3296fe;
+  box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 10px rgba(167,139,250,.07)}
+.portrait img{width:100%;height:auto;aspect-ratio:5/8;object-fit:cover;object-position:center top;background:#8d9ab5}
+.portrait .namecard{position:absolute;left:18px;right:18px;bottom:18px;border-radius:18px;padding:16px 20px;
+  background:rgba(10,14,40,.78);backdrop-filter:blur(14px);border:1px solid var(--line2)}
+.portrait .namecard b{font-size:19px;display:block}
+.portrait .namecard small{color:#e9eeff;font-weight:700;letter-spacing:-.01em}
+.stat small .note{display:block;color:#d9c6ff;font-weight:800;font-size:.92em;margin-top:3px}
+.badge-spin{position:absolute;top:34px;right:-16px;width:104px;height:104px;border-radius:50%;background:linear-gradient(145deg,#e9d5ff,#c9a7ff);
+  color:#2a1656;display:grid;place-items:center;text-align:center;font-weight:900;font-size:14.5px;line-height:1.35;
+  transform:rotate(10deg);box-shadow:0 18px 40px rgba(139,92,246,.5);animation:bob 4.5s ease-in-out infinite;z-index:2}
+@keyframes bob{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(6deg) translateY(-10px)}}
+.chip-float{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;
+  background:rgba(16,22,56,.85);border:1px solid var(--line2);border-radius:99px;padding:11px 17px;backdrop-filter:blur(10px);
+  box-shadow:0 16px 36px rgba(0,0,0,.4);animation:bob 5.5s ease-in-out infinite;min-height:44px}
+.chip-float:hover{background:rgba(139,92,246,.4)}
+.chip-a{left:-52px;top:26%}
+.chip-b{left:-34px;bottom:24%;animation-delay:-2.4s}
+.chip-float i{font-style:normal;color:var(--gold)}
+.marquee{position:relative;margin-top:74px;border-block:1px solid var(--line);background:rgba(255,255,255,.025);overflow:hidden;padding:17px 0;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-weight:800;font-size:16px;color:#ccd4f5;padding:0 26px;white-space:nowrap}
+.marquee-track span i{font-style:normal;color:var(--gold);margin-right:52px}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:104px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end;margin-bottom:48px}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.16;letter-spacing:-.03em;font-weight:900;margin-top:16px}
+h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .gold{color:var(--gold)}
+.sec-head p{color:var(--mut);font-size:17px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* finder */
+.finder{border:1px solid var(--line2);border-radius:28px;padding:34px;margin-bottom:56px;position:relative;overflow:hidden;
+  background:radial-gradient(620px 300px at 92% 0%,rgba(139,92,246,.28),transparent 62%),linear-gradient(150deg,#141c49,#0d1336)}
+.finder h3{font-size:clamp(23px,2.6vw,31px);font-weight:900;letter-spacing:-.02em}
+.finder h3 em{font-style:normal;color:var(--gold)}
+.finder>p{color:var(--mut);margin:8px 0 22px}
+.finder-chips{display:flex;flex-wrap:wrap;gap:10px}
+.fchip{padding:13px 21px;border-radius:99px;border:1.5px solid var(--line2);font-weight:800;font-size:15.5px;transition:.25s;background:rgba(255,255,255,.03)}
+.fchip:hover{transform:translateY(-2px);border-color:var(--lav)}
+.fchip.on{background:var(--grad);color:#17113a;border-color:transparent;box-shadow:0 12px 30px rgba(139,92,246,.45)}
+.finder-result{margin-top:24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
+  background:rgba(7,11,30,.55);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.finder-result small{color:var(--cyan);font-weight:800;letter-spacing:.14em;font-size:12px}
+.finder-result b{font-size:23px;display:block;margin:4px 0 6px;letter-spacing:-.02em}
+.finder-result p{color:var(--mut);font-size:15.5px}
+.pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}}
+
+/* programs */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filter{padding:12px 22px;border-radius:99px;border:1.5px solid var(--line);font-weight:800;color:var(--mut);transition:.25s}
+.filter:hover{color:#fff;border-color:var(--lav);transform:translateY(-2px)}
+.filter.on{background:#fff;color:#141033;border-color:#fff;box-shadow:0 12px 28px rgba(255,255,255,.18)}
+.grid-programs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcard{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 26px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s,box-shadow .35s;display:flex;flex-direction:column}
+.pcard::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.22),transparent 65%)}
+.pcard:hover{transform:translateY(-8px);border-color:var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.pcard:hover::before{opacity:1}
+.pcard.hide{display:none}
+.pcard .no{font-size:12.5px;font-weight:800;letter-spacing:.22em;color:var(--cyan)}
+.pcard .icon{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:25px;margin:20px 0 18px;
+  background:linear-gradient(145deg,rgba(167,139,250,.3),rgba(125,211,252,.18));border:1px solid var(--line2);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.pcard:hover .icon{transform:rotate(-8deg) scale(1.12)}
+.pcard h3{font-size:25px;font-weight:900;letter-spacing:-.025em;line-height:1.3;margin-bottom:12px}
+.pcard p{color:var(--mut);font-size:15.5px;flex:1}
+.pcard .who{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcard .who span{color:var(--lav);font-weight:800;font-size:14px}
+.pcard .go{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:14.5px;padding:11px 16px;border-radius:99px;
+  border:1.5px solid var(--line2);transition:.25s;min-height:44px;white-space:nowrap}
+.pcard .go:hover{background:var(--grad);color:#17113a;border-color:transparent;transform:translateX(2px)}
+
+/* video */
+.video-sec{background:radial-gradient(800px 420px at 15% 0%,rgba(139,92,246,.2),transparent 60%),linear-gradient(180deg,#12092e,#0b0620)}
+.video-shell{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 44px 100px rgba(0,0,0,.55)}
+.video-shell video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.play-overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 45%,rgba(5,4,20,.72));transition:opacity .4s,background .4s;width:100%;cursor:pointer}
+.play-overlay.gone{opacity:0;pointer-events:none}
+.play-overlay.paused{background:none;pointer-events:none;cursor:default}
+.play-btn{width:96px;height:96px;border-radius:50%;background:var(--grad);color:#17113a;font-size:34px;display:grid;place-items:center;
+  box-shadow:0 0 0 0 rgba(167,139,250,.55);animation:pulse 2.2s infinite;transition:transform .25s,width .3s,height .3s;padding-left:6px;cursor:pointer}
+.play-overlay:hover .play-btn{transform:scale(1.1)}
+.play-overlay.paused .play-btn{width:76px;height:76px;font-size:27px;pointer-events:auto;animation:none;opacity:.95;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.video-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+/* 크게 보기: 파일 주소로 새 창을 열지 않고 페이지 안에서 전체화면/확대 재생 */
+.video-shell:fullscreen{background:#000;display:flex;align-items:center;border:0;border-radius:0}
+.video-shell:fullscreen video{width:100%;height:100%;object-fit:contain}
+.video-shell:-webkit-full-screen{background:#000;display:flex;align-items:center}
+.video-shell:-webkit-full-screen video{width:100%;height:100%;object-fit:contain}
+.video-shell.theater{position:fixed;inset:14px;z-index:210;background:#000;display:flex;align-items:center;
+  box-shadow:0 0 0 100vmax rgba(3,2,16,.9),0 44px 100px rgba(0,0,0,.6)}
+.video-shell.theater video{width:100%;height:100%;object-fit:contain}
+.video-close{display:none;position:absolute;top:14px;right:14px;z-index:6;width:50px;height:50px;border-radius:50%;
+  background:rgba(10,14,40,.82);border:1px solid var(--line2);color:#fff;font-size:20px;place-items:center;backdrop-filter:blur(10px)}
+.video-close:hover{background:rgba(139,92,246,.55)}
+.video-shell.theater .video-close{display:grid}
+.video-shell:fullscreen .video-close{display:grid}
+.video-shell:-webkit-full-screen .video-close{display:grid}
+/* 재생 전에는 포스터가 온전히 보이도록 컨트롤을 띄우지 않는다(재생 시 JS가 표시) */
+.video-shell video{margin-inline:auto}
+body.theater-open{overflow:hidden}
+
+/* about (light) */
+.about{background:var(--cream);color:var(--cream-ink)}
+.about .eyebrow{color:#6d28d9}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:start}
+.about blockquote{font-size:clamp(21px,2.4vw,27px);font-weight:800;line-height:1.5;letter-spacing:-.02em;
+  border-left:4px solid var(--vio);padding-left:22px;margin:34px 0 26px}
+.about .desc{color:#4a5170;font-size:17px;max-width:36em}
+.cred{display:grid;gap:14px}
+.cred-card{background:#fff;border:1px solid #e6e1d2;border-radius:20px;padding:24px 26px;transition:.3s;position:relative;overflow:hidden}
+.cred-card::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.cred-card:hover{transform:translateX(8px);box-shadow:0 20px 44px rgba(30,30,80,.12)}
+.cred-card:hover::after{transform:scaleX(1)}
+.cred-card small{font-size:11.5px;font-weight:900;letter-spacing:.22em;color:#7c3aed}
+.cred-card b{font-size:19.5px;display:block;margin:5px 0 3px;letter-spacing:-.02em}
+.cred-card p{color:#5b6284;font-size:15px}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.step{border-top:2px solid var(--line2);padding:30px 6px 8px;position:relative;transition:.3s}
+.step::before{content:"";position:absolute;top:-2px;left:0;height:2px;width:0;background:var(--grad);transition:width .7s ease}
+.step:hover::before{width:100%}
+.step .n{font-size:44px;font-weight:900;color:var(--gold);letter-spacing:-.03em;line-height:1}
+.step h3{font-size:24px;font-weight:900;margin:16px 0 10px;letter-spacing:-.02em}
+.step p{color:var(--mut)}
+.method-note{margin-top:44px;border:1px solid var(--line);border-radius:18px;padding:22px 26px;color:#c6cdee;background:rgba(255,255,255,.03);
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.method-note a{font-weight:900;color:var(--gold);padding:10px 4px;display:inline-flex;min-height:44px;align-items:center}
+.method-note a:hover{text-decoration:underline}
+
+/* work */
+.grid-work{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.wcard{border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,.01));transition:.35s;display:flex;flex-direction:column}
+.wcard:hover{transform:translateY(-7px);border-color:var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.wcard small{font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--cyan)}
+.wcard h3{font-size:clamp(23px,2.5vw,29px);font-weight:900;letter-spacing:-.025em;line-height:1.32;margin:14px 0 12px}
+.wcard p{color:var(--mut);flex:1}
+.wcard .wlink{margin-top:24px;display:inline-flex;align-items:center;gap:8px;font-weight:900;color:var(--lav);min-height:48px;
+  border:1.5px solid var(--line2);border-radius:99px;padding:12px 22px;align-self:flex-start;transition:.25s}
+.wcard .wlink:hover{background:var(--grad);color:#17113a;border-color:transparent;transform:translateX(3px)}
+.wcard .glyph{position:absolute;right:8px;top:-24px;font-size:120px;font-weight:900;color:rgba(167,139,250,.09);line-height:1;pointer-events:none}
+.wcard-book{border-color:rgba(243,208,138,.45);background:linear-gradient(155deg,rgba(243,208,138,.12),rgba(255,255,255,.012) 60%)}
+.wcard-book .book-head{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.wcard-book .book-head img{flex:none;width:100px;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 18px 38px rgba(0,0,0,.55)}
+.wcard-book .book-head h3{margin:9px 0 0;font-size:clamp(21px,2.3vw,26px)}
+.wcard-book .badge-new{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:900;letter-spacing:.06em;
+  color:#17113a;background:var(--gold);border-radius:99px;padding:5px 12px}
+
+/* faq */
+.faq{background:var(--cream);color:var(--cream-ink)}
+.faq .eyebrow{color:#6d28d9}
+.faq .sec-head p{color:#4a5170}
+.faq-item{border-bottom:1.5px solid #ddd6c4}
+.faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;
+  padding:26px 6px;font-size:clamp(17.5px,2vw,21px);font-weight:800;letter-spacing:-.02em;min-height:72px;transition:color .25s}
+.faq-item button:hover{color:#6d28d9}
+.faq-item .plus{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #c9c0a8;display:grid;place-items:center;
+  font-size:22px;color:#6d28d9;transition:.4s cubic-bezier(.34,1.56,.64,1)}
+.faq-item.open .plus{transform:rotate(45deg);background:#6d28d9;color:#fff;border-color:#6d28d9}
+.faq-a{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .5s ease,visibility 0s .5s}
+.faq-item.open .faq-a{visibility:visible;transition:max-height .5s ease}
+.faq-a p{padding:0 6px 28px;color:#4a5170;font-size:16.5px;max-width:52em}
+
+/* contact */
+.contact{background:radial-gradient(760px 440px at 50% -6%,rgba(201,167,255,.34),transparent 65%),linear-gradient(180deg,#f6f2ff,#efe8ff);color:#1c1440;text-align:center}
+.contact .eyebrow{color:#b45309;justify-content:center}
+.contact .eyebrow::before{display:none}
+.contact h2{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(34px,5.4vw,66px);line-height:1.28}
+.contact h2 .vio{color:#6d28d9}
+.contact .sub{color:#554d7d;font-size:17.5px;margin:24px auto 40px;max-width:36em}
+.builder{max-width:860px;margin:0 auto 34px;text-align:left;background:rgba(255,255,255,.78);border:1px solid #ddd0fb;
+  border-radius:26px;padding:30px;box-shadow:0 30px 70px rgba(80,40,160,.14);backdrop-filter:blur(10px)}
+.builder h3{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.builder h3 em{font-style:normal;color:#6d28d9}
+.builder>p{color:#655d8f;font-size:14.5px;margin:5px 0 20px}
+.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:13px;font-weight:900;color:#554d7d;margin-bottom:7px;letter-spacing:.02em}
+.field select,.field input{width:100%;min-height:52px;border-radius:14px;border:1.5px solid #d8ccf5;background:#fff;
+  padding:12px 15px;font:inherit;font-weight:700;color:#241a52;transition:.25s}
+.field select:focus,.field input:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.preview{margin-top:18px;background:#17113a;color:#e6e2ff;border-radius:16px;padding:20px 22px;font-size:15.5px;line-height:1.75;white-space:pre-wrap;word-break:keep-all}
+.builder-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+.btn-vio{background:linear-gradient(92deg,#4c1d95,#7c3aed);color:#fff;box-shadow:0 16px 38px rgba(109,40,217,.4)}
+.btn-vio:hover{transform:translateY(-3px)}
+.btn-soft{background:#e9e0ff;color:#3b1d7a;border:1.5px solid #cdbcf7}
+.btn-soft:hover{transform:translateY(-3px);background:#ded0ff}
+.btn-mail{background:linear-gradient(92deg,#7c3aed,#a855f7);color:#fff;box-shadow:0 16px 38px rgba(124,58,237,.42);cursor:pointer}
+.btn-mail:hover{transform:translateY(-3px);box-shadow:0 22px 46px rgba(124,58,237,.52)}
+.mail-fallback{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px;color:#655d8f;font-size:14px;font-weight:700}
+.mail-fallback a:not(.btn-mail){display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 17px;border-radius:99px;
+  border:1.5px solid #cdbcf7;background:#fff;color:#3b1d7a;font-weight:800;transition:.25s}
+.mail-fallback a:not(.btn-mail):hover{transform:translateY(-2px);background:#efe8ff;border-color:#a78bfa}
+.contact-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-big{padding:24px 34px;border-radius:20px;font-size:18px;min-width:min(340px,100%)}
+.btn-kakao{background:linear-gradient(92deg,#3b1d7a,#6d28d9);color:#fff;box-shadow:0 22px 50px rgba(80,40,160,.42)}
+.btn-kakao:hover{transform:translateY(-4px) scale(1.01)}
+.btn-littly{background:linear-gradient(92deg,#a78bfa,#c4b5fd);color:#241a52;box-shadow:0 22px 50px rgba(139,92,246,.35)}
+.btn-littly:hover{transform:translateY(-4px) scale(1.01)}
+.mail-line{margin-top:26px;color:#554d7d;font-weight:700}
+.mail-line button{display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:center;min-height:48px;padding:10px 18px;border-radius:99px;font-weight:700;color:#554d7d;transition:.25s}
+.mail-line button:hover{background:rgba(255,255,255,.65);transform:translateY(-2px)}
+.mail-line button:active{transform:scale(.98)}
+.mail-line button span{color:#4c1d95;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+
+/* channels */
+.channels{background:radial-gradient(820px 460px at 85% 0%,rgba(139,92,246,.26),transparent 60%),linear-gradient(180deg,#160a38,#0d0624)}
+.channels .sec-head{grid-template-columns:1fr;text-align:center;justify-items:center}
+.channels .eyebrow{color:var(--gold)}
+.channels .eyebrow::before{display:none}
+.grid-ch{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ch{display:flex;align-items:center;gap:20px;border:1px solid rgba(243,208,138,.4);border-radius:20px;padding:30px;
+  background:rgba(255,255,255,.03);transition:.32s;min-height:118px}
+.ch:hover{transform:translateY(-6px);background:rgba(167,139,250,.13);border-color:var(--gold);box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.ch .ic{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.09);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ch:hover .ic{transform:scale(1.14) rotate(-8deg)}
+.ch .ic.yellow{background:#fee500;color:#3a1d1d;font-weight:900}
+.ch .ic svg{width:28px;height:28px;display:block}
+.ch .ic.yt{background:#ff0033;color:#fff}
+.ch .ic.tt{background:#0b0b0f;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.ch .ic.nv{background:#03c75a;color:#fff;font-size:27px;font-weight:900;letter-spacing:-.04em}
+.ch .ic.ig{background:radial-gradient(circle at 30% 110%,#ffd776 0%,#f5407a 42%,#c13584 68%,#5851db 100%);color:#fff}
+.ch .ic.gh{background:rgba(243,208,138,.16);color:var(--gold)}
+.ch small{font-size:11.5px;font-weight:900;letter-spacing:.22em;color:var(--gold);display:block;margin-bottom:4px}
+.ch .txt{flex:1;min-width:0}
+.ch b{font-size:21px;letter-spacing:-.02em;display:block;line-height:1.4;word-break:keep-all}
+.ch b .nw{white-space:nowrap}
+.ch b.long{font-size:clamp(17px,2vw,21px)}
+.ch b .sub{font-size:.8em;font-weight:700;opacity:.82}
+.ch .arr{margin-left:auto;font-size:24px;color:var(--gold);transition:transform .3s}
+.ch:hover .arr{transform:translate(5px,-5px)}
+
+footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + var(--bottom-pad));background:#060a1c}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;color:var(--mut);font-size:14.5px}
+.foot b{color:#fff;font-size:16px}
+.foot nav{display:flex;gap:6px;flex-wrap:wrap}
+.foot nav a{padding:11px 12px;border-radius:10px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.foot nav a:hover{background:rgba(167,139,250,.16);color:#fff}
+.foot .biz{text-align:right;font-size:13.5px;line-height:1.75}
+.foot .biz p{margin-top:3px;color:#b9c1e2}
+.foot .biz a{color:#d6dcf7;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.foot .biz a:hover{color:#fff}
+.foot .biz .bb{color:#fff;font-weight:800}
+
+/* floating */
+.quickbar{position:fixed;left:14px;right:14px;bottom:calc(12px + var(--bottom-pad));z-index:105;display:none;gap:10px;
+  background:rgba(10,14,40,.86);backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:20px;padding:10px;
+  box-shadow:0 24px 54px rgba(0,0,0,.55)}
+.quickbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:900;border-radius:14px;min-height:54px;font-size:15.5px}
+.quickbar .q1{background:var(--grad);color:#17113a}
+.quickbar .q2{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line2)}
+.quickbar a:active{transform:scale(.97)}
+#toTop{position:fixed;right:22px;bottom:calc(24px + var(--bottom-pad));z-index:105;width:54px;height:54px;border-radius:50%;
+  background:var(--grad);color:#17113a;font-size:21px;font-weight:900;box-shadow:0 18px 40px rgba(139,92,246,.5);
+  opacity:0;pointer-events:none;transform:translateY(16px);transition:.35s}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{transform:translateY(-4px)}
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--bottom-pad));transform:translate(-50%,20px);z-index:130;
+  background:#fff;color:#17113a;font-weight:900;padding:15px 26px;border-radius:99px;box-shadow:0 24px 54px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:.4s cubic-bezier(.34,1.56,.64,1);max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1020px){
+  .grid-programs{grid-template-columns:1fr 1fr}
+  .chip-a{left:-8px}.chip-b{left:-4px}
+}
+@media (max-width:880px){
+  .foot{flex-direction:column;gap:18px}
+  .foot .biz{text-align:left}
+  :root{--nav-h:64px}
+  .nav nav,.btn-nav{display:none}
+  #menuBtn{display:grid;place-items:center}
+  .hero{padding-top:calc(var(--nav-h) + 40px)}
+  .hero-grid{grid-template-columns:1fr;gap:52px}
+  .portrait{width:min(380px,92%)}
+  .sec-head,.about-grid{grid-template-columns:1fr;gap:22px}
+  .steps{grid-template-columns:1fr;gap:34px}
+  .grid-work,.grid-ch{grid-template-columns:1fr}
+  section{padding:76px 0}
+  .finder{padding:26px 22px}
+  .finder-result{grid-template-columns:1fr}
+  .finder-result .btn{width:100%}
+  .quickbar{display:flex}
+  #toTop{display:none}
+  body{padding-bottom:calc(88px + var(--bottom-pad))}
+  .brand small{display:none}
+}
+@media (max-width:560px){
+  .grid-programs{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr);gap:9px}
+  .stat{padding:13px 12px}.stat b{font-size:21px}.stat small{font-size:11.5px}
+  .hero-cta .btn{flex:1;white-space:nowrap;font-size:15px;padding:15px 10px}
+  .builder{padding:24px 20px}
+  .builder-grid{grid-template-columns:1fr}
+  .builder-actions .btn{flex:1}
+  .ch{padding:24px 20px;gap:14px}
+  .ch .ic{width:48px;height:48px;font-size:20px}
+  .ch b{font-size:19px}
+  .badge-spin{width:88px;height:88px;font-size:13px;right:-4px}
+  .chip-float{font-size:13px;padding:9px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="메타바이브 홈으로">
+      <span class="mark" aria-hidden="true">M</span>
+      <span><b>메타바이브 · 메타지니쌤</b><small>METAVIBE BY KIM SEON SUK</small></span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about" data-spy="about">소개</a>
+      <a href="#programs" data-spy="programs">교육 프로그램</a>
+      <a href="#method" data-spy="method">교육 방식</a>
+      <a href="#work" data-spy="work">활동·콘텐츠</a>
+      <a href="#channels" data-spy="channels">채널</a>
+    </nav>
+    <a class="btn btn-nav" href="#contact">강의 문의 <span class="arr" aria-hidden="true">↗</span></a>
+    <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">소개</a>
+    <a href="#programs">교육 프로그램</a>
+    <a href="#method">교육 방식</a>
+    <a href="#work">활동·콘텐츠</a>
+    <a href="#channels">채널</a>
+    <a href="#contact">강의 문의 ↗</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ================= HERO ================= -->
+<div class="hero" id="home">
+  <span class="orb orb1"></span><span class="orb orb2"></span><span class="orb orb3"></span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>AI Education · Metavibe</span>
+      <h1>AI를 쉽게,<br><span class="grad">내 일의 힘으로.</span></h1>
+      <p class="lead">AI가 어렵게 느껴지는 순간부터 <b>나만의 비서처럼 쓰는 순간까지.</b> 김선숙 메타지니쌤이 프롬프트, 콘텐츠, GEO와 AI 윤리를 실습으로 연결합니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary magnetic" href="#programs">교육 프로그램 보기 <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost magnetic" href="#contact">강의·협업 문의</a>
+      </div>
+      <div class="hero-tags">
+        <span>생성형 AI 실습 교육</span><span>중장년·시니어 눈높이</span><span>강사·CEO·1인 기업가</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b><span class="sr-only">15년 이상</span><span aria-hidden="true"><span data-count="15">15</span><em>년+</em></span></b><small>다도·예절 강사 활동</small></div>
+        <div class="stat"><b><span class="sr-only">6개</span><span aria-hidden="true"><span data-count="6">6</span><em>개</em></span></b><small>맞춤 교육 프로그램</small></div>
+        <div class="stat"><b><span class="sr-only">326명</span><span aria-hidden="true"><span data-count="326">326</span><em>명</em></span></b><small>메타바이브 오픈톡방 <span class="note">협회 포함 956명</span></small></div>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="ring" aria-hidden="true"></div>
+      <a class="chip-float chip-a" href="#programs"><i aria-hidden="true">✦</i>프롬프트 설계</a>
+      <a class="chip-float chip-b" href="#work"><i aria-hidden="true">✦</i>AI 콘텐츠 · 캔바</a>
+      <div class="badge-spin" aria-hidden="true">배움에서<br>실전으로 ✦</div>
+      <div class="frame">
+        <img src="assets/kim-seonsuk.jpg" alt="김선숙 메타지니쌤 대표 프로필 사진" width="900" height="1440" fetchpriority="high">
+        <div class="namecard">
+          <b>김선숙 · 메타지니쌤</b>
+          <small>메타바이브 대표 · AI 융합 전문강사</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+</div>
+
+<!-- ================= PROGRAMS ================= -->
+<section id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Programs / 무엇을 배우나요</span>
+        <h2>배우고 끝내지 않습니다.<br><span class="grad">내 결과물을 만듭니다.</span></h2>
+      </div>
+      <p>입문자에게는 쉬운 첫걸음을, 현업 종사자에게는 바로 써 볼 수 있는 실습을 제안합니다.</p>
+    </div>
+
+    <div class="finder">
+      <h3>나는 누구인가요? <em>딱 맞는 과정을 찾아드려요</em></h3>
+      <p>해당하는 모습을 눌러 보세요. 추천 과정과 바로 문의할 수 있는 버튼이 나타납니다.</p>
+      <div class="finder-chips" id="finderChips" role="group" aria-label="수강 대상 선택"></div>
+      <div class="finder-result" id="finderResult" aria-live="polite"></div>
+    </div>
+
+    <div class="filters" role="group" aria-label="프로그램 필터">
+      <button type="button" class="filter on" data-filter="all" aria-pressed="true">전체 보기</button>
+      <button type="button" class="filter" data-filter="beginner" aria-pressed="false">입문 · 시니어</button>
+      <button type="button" class="filter" data-filter="pro" aria-pressed="false">강사 · CEO · 브랜드</button>
+      <button type="button" class="filter" data-filter="org" aria-pressed="false">기관 · 기업</button>
+    </div>
+
+    <div class="grid-programs" id="programGrid"></div>
+  </div>
+</section>
+
+<!-- ================= VIDEO ================= -->
+<section class="video-sec" id="motion">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">AI Motion / 제작 사례</span>
+        <h2>AI 자동화와<br><span class="grad">콘텐츠 제작 사례</span></h2>
+      </div>
+      <p>AI 에이전트의 업무 흐름부터 메타바이브 콘텐츠까지 영상으로 만나보세요.</p>
+    </div>
+    <div class="video-shell" id="videoShell">
+      <video id="motionVideo" poster="assets/poster.webp" preload="none" playsinline tabindex="-1"
+             aria-label="메타바이브 AI 자동화와 콘텐츠 제작 사례 영상">
+        <source src="assets/motion.mp4" type="video/mp4">
+      </video>
+      <div class="play-overlay" id="playOverlay">
+        <button type="button" class="play-btn" id="playBtn" aria-label="영상 재생하기"><span aria-hidden="true">▶</span></button>
+      </div>
+      <button type="button" class="video-close" id="videoCloseBtn" aria-label="크게 보기 닫기">✕</button>
+    </div>
+    <div class="video-links">
+      <button type="button" class="btn btn-ghost" id="openLargeBtn">모션그래픽 영상 크게 열기 <span class="arr" aria-hidden="true">⤢</span></button>
+      <a class="btn btn-ghost" href="#work">다른 제작 사례 보기 <span class="arr" aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About / 메타지니쌤</span>
+      <h2>사람을 이해하는 교육이<br>기술을 쉽게 만듭니다.</h2>
+      <blockquote>“낯선 기술 앞에서 멈추지 않도록,<br>내 속도에 맞춰 함께 해봅니다.”</blockquote>
+      <p class="desc">김선숙 메타지니쌤은 15년 이상 다도·예절 강사로 활동하며 쌓은 교육 경험을 바탕으로, 메타버스와 생성형 AI 교육을 이어 왔습니다. 메타바이브는 사람의 경험과 새로운 기술이 만나는 배움의 공간입니다.</p>
+      <div class="hero-cta" style="margin-bottom:0">
+        <a class="btn btn-vio" href="#contact">메타지니쌤에게 강의 문의 <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn-soft" href="https://open.kakao.com/o/gmFKPGse" target="_blank" rel="noopener">메타바이브 오픈톡방 입장 (비:8111) <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="cred">
+      <article class="cred-card reveal"><small>EDUCATION</small><b>15년 이상 다도·예절 강사 활동</b><p>눈높이에 맞춰 설명하고 함께 실습하는 교육의 토대</p></article>
+      <article class="cred-card reveal d1"><small>AI PRACTICE</small><b>메타버스·생성형 AI 교육</b><p>챗GPT 프롬프트, 콘텐츠 제작, 디지털 활용으로 확장</p></article>
+      <article class="cred-card reveal d2"><small>BRAND</small><b>메타바이브(구:메타메신저아카데미) 대표</b><p>배움을 자신의 일과 표현으로 연결하는 교육 기획</p></article>
+      <article class="cred-card reveal d3"><small>ETHICS</small><b>한국AI윤리위원회 AI 윤리 교육위원</b><p>책임 있는 AI 활용을 함께 고민하는 교육 활동</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">How We Learn / 교육 방식</span>
+        <h2>설명은 쉽게.<br><span class="grad">실습은 내 일로.</span></h2>
+      </div>
+      <p>한 번 듣고 잊는 강의보다, 스스로 다시 해볼 수 있는 방법을 남깁니다.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><div class="n">01</div><h3>내 상황에서 시작</h3><p>누가 무엇에 AI를 쓰려는지 먼저 살핍니다. 낯선 용어는 쉬운 사례로 풀어 설명합니다.</p></article>
+      <article class="step reveal d1"><div class="n">02</div><h3>함께 만들며 익히기</h3><p>설명과 시연 뒤 직접 입력하고 수정합니다. 화면에서 결과가 달라지는 이유를 확인합니다.</p></article>
+      <article class="step reveal d2"><div class="n">03</div><h3>다시 쓸 결과물 남기기</h3><p>프롬프트, 강의자료 또는 홍보 콘텐츠처럼 수업 뒤에도 활용할 수 있는 결과물을 만듭니다.</p></article>
+    </div>
+    <div class="method-note">
+      <span>교육 대상과 목표에 따라 내용·시간·온라인/현장 진행 방식을 조정합니다. 구체적인 과정은 문의 후 협의합니다.</span>
+      <a href="#contact">맞춤 과정 협의하기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Work &amp; Content / 활동과 기록</span>
+        <h2>말이 아닌 콘텐츠로<br><span class="grad">확인하는 배움.</span></h2>
+      </div>
+      <p>직접 만들고 가르친 콘텐츠와 교육 페이지를 소개합니다. 카드를 누르면 실제 페이지로 이동합니다.</p>
+    </div>
+    <div class="grid-work">
+      <article class="wcard wcard-book"><span class="glyph" aria-hidden="true">書</span>
+        <div class="book-head">
+          <img src="assets/book-ai-secretary.jpg" alt="『AI 비서를 고용했습니다』 책 표지" width="100" height="133" loading="lazy">
+          <div>
+            <small>BOOK · NEW</small>
+            <h3>『AI 비서를<br>고용했습니다』</h3>
+            <span class="badge-new">2026.12.28 출간 예정</span>
+          </div>
+        </div>
+        <p>전화·예약·브리핑·원고까지, 일과 삶을 바꾸는 24시간 AI 비서 사용기. 4부 20장 · 251쪽. 혼자 일하는 사람이 AI 비서를 직접 세팅해 쓰는 과정을 담았습니다.</p>
+        <a class="wlink" href="#contact">출간 소식·강의 문의 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="wcard"><span class="glyph" aria-hidden="true">詩</span>
+        <small>BOOK · POETRY</small>
+        <h3>『AI에게 물었더니,<br>네가 떠올랐다』</h3>
+        <p>AI와 사람의 감성을 함께 탐색한 시화집. 기술을 감정과 표현의 도구로 확장해 보는 작업입니다.</p>
+        <a class="wlink" href="https://litt.ly/33meta" target="_blank" rel="noopener">메타지니쌤의 모든 링크에서 보기 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="wcard"><span class="glyph" aria-hidden="true">話</span>
+        <small>BOOK · STORY</small>
+        <h3>『안녕이 꿀꺽<br>사라졌어요!』</h3>
+        <p>어린이의 용기와 성장을 담은 동화. 교육과 창작의 경험을 이야기로 전합니다.</p>
+        <a class="wlink" href="https://metagenie-ai-author.metagn-ssam.chatgpt.site/" target="_blank" rel="noopener">저자과정 보기 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="wcard">
+        <small>ONLINE CLASS</small>
+        <h3>AI 저자 되기<br>실습 페이지</h3>
+        <p>아이디어를 글과 책으로 연결하는 배움의 예시를 살펴보세요.</p>
+        <a class="wlink" href="https://metagenie-ai-author.metagn-ssam.chatgpt.site/" target="_blank" rel="noopener">AI 저자 과정 살펴보기 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="wcard">
+        <small>ONLINE CLASS</small>
+        <h3>캔바로 만드는<br>나만의 콘텐츠</h3>
+        <p>캔바와 AI를 활용한 시각 콘텐츠 실습 흐름을 확인해 보세요.</p>
+        <a class="wlink" href="https://metagenie-canva-class.metagn-ssam.chatgpt.site/" target="_blank" rel="noopener">캔바 클래스 살펴보기 <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">FAQ / 자주 묻는 질문</span>
+        <h2>시작하기 전에<br>궁금한 점.</h2>
+      </div>
+      <p>질문을 누르면 답이 펼쳐집니다. 더 궁금한 점은 아래 문의 버튼으로 바로 물어보세요.</p>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow reveal">Let’s Design Your Growth</span>
+    <h2 class="reveal">AI 교육이 필요한 순간,<br><span class="vio">가장 쉬운 시작을 함께 설계합니다.</span></h2>
+    <p class="sub reveal">교육 대상·인원·시간·원하는 내용을 알려주세요.<br>목적에 딱 맞는 프로그램을 제안해 드립니다.</p>
+
+    <div class="builder">
+      <h3><span aria-hidden="true">✍️</span> 문의 문구, <em>30초 만에 완성하기</em></h3>
+      <p>아래에서 골라 주시면 보낼 문구가 자동으로 만들어집니다. 복사해서 채널톡에 붙여넣거나, 이메일로 바로 보낼 수 있어요.</p>
+      <div class="builder-grid">
+        <div class="field">
+          <label for="selProgram">관심 있는 교육</label>
+          <select id="selProgram"></select>
+        </div>
+        <div class="field">
+          <label for="selAudience">교육 대상</label>
+          <select id="selAudience">
+            <option>AI 입문자</option><option>강사</option><option>CEO · 임원</option>
+            <option>1인 기업가 · 소상공인</option><option>중장년 · 시니어</option>
+            <option>기업 · 기관 담당자</option><option>교육기관 · 단체</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selFormat">진행 방식</label>
+          <select id="selFormat">
+            <option>온라인</option><option>현장 방문</option><option>온·오프라인 협의</option><option>아직 정하지 않음</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inpPeople">예상 인원 · 희망 시기 (선택)</label>
+          <input id="inpPeople" type="text" placeholder="예: 20명, 다음 달 중" autocomplete="off">
+        </div>
+      </div>
+      <div class="preview" id="inquiryPreview" aria-label="완성된 문의 문구 미리보기"></div>
+      <div class="builder-actions">
+        <button type="button" class="btn btn-vio" id="copyBtn"><span aria-hidden="true">📋</span> 문의 문구 복사하기</button>
+      </div>
+      <div class="mail-fallback">
+        <a class="btn btn-mail" id="mailBtn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=metajynii@gmail.com" target="_blank" rel="noopener"><span aria-hidden="true">✉️</span> 이메일로 바로 보내기</a>
+        <a id="naverBtn" href="https://mail.naver.com/" target="_blank" rel="noopener">네이버메일로 보내기 <span class="sr-only">(문의 문구가 복사되어 붙여넣기만 하면 됩니다)</span></a>
+      </div>
+    </div>
+
+    <div class="contact-cta">
+      <a class="btn btn-big btn-kakao" href="https://open.kakao.com/o/sUXMH7Hi" target="_blank" rel="noopener"><span aria-hidden="true">☁</span> 1:1 채널톡 바로가기 <span class="arr" aria-hidden="true">↗</span></a>
+      <a class="btn btn-big btn-littly" href="https://litt.ly/33meta" target="_blank" rel="noopener"><span aria-hidden="true">▦</span> 리틀리 링크 바로가기 <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="mail-line"><button type="button" id="copyEmailBtn" aria-label="이메일 주소 metajynii@gmail.com 복사하기">이메일로 문의하기(클릭하면 복사) · <span>metajynii@gmail.com</span></button></p>
+  </div>
+</section>
+
+<!-- ================= CHANNELS ================= -->
+<section class="channels" id="channels">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Connect Channel &amp; SNS</span>
+      <h2>메타지니쌤의 인사이트와<br><span class="gold">다양한 활동을 만나보세요.</span></h2>
+      <p>강의 소식부터 AI 콘텐츠, 커뮤니티 활동까지 필요한 채널로 바로 연결됩니다.</p>
+    </div>
+    <div class="grid-ch">
+      <a class="ch" href="https://open.kakao.com/o/sUXMH7Hi" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">☁</span>
+        <span class="txt"><small>1:1 CONSULTING</small><b>1:1 채널톡 바로가기</b></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+      <a class="ch" href="https://litt.ly/33meta" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">▦</span>
+        <span class="txt"><small>ALL LINKS</small><b>리틀리 링크 바로가기</b></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+      <a class="ch" href="https://open.kakao.com/o/gmFKPGse" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">✦</span>
+        <span class="txt"><small>AI COMMUNITY</small><b class="long"><span class="nw">메타바이브 오픈톡방</span><br><span class="sub nw">(구:메타메신저아카데미)</span></b></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+      <a class="ch" href="https://pf.kakao.com/_xaQjYb/chat" target="_blank" rel="noopener">
+        <span class="ic yellow" aria-hidden="true">●</span>
+        <span class="txt"><small>KAKAO CHANNEL</small><b>카카오채널 상담</b></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+      <a class="ch" href="https://www.youtube.com/@metagenieAI_CUBE" target="_blank" rel="noopener">
+        <span class="ic yt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></span>
+        <span class="txt"><small>YOUTUBE</small><b>메타지니AI-Cube</b></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+      <a class="ch" href="https://www.tiktok.com/@metagenie" target="_blank" rel="noopener">
+        <span class="ic tt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.1v13.1a3 3 0 1 1-2.3-2.9V9a6.1 6.1 0 1 0 5.4 6.1V9.2a7.3 7.3 0 0 0 4.1 1.3V7.4a4.2 4.2 0 0 1-4.1-4.2V2z"/></svg></span>
+        <span class="txt"><small>TIKTOK</small><b>@metagenie</b></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+      <a class="ch" href="https://blog.naver.com/rla21tjstnr" target="_blank" rel="noopener">
+        <span class="ic nv" aria-hidden="true">N</span>
+        <span class="txt"><small>NAVER BLOG</small><b>메타바이브 블로그</b></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+      <a class="ch" href="https://www.instagram.com/metagn_ssam" target="_blank" rel="noopener">
+        <span class="ic ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><small>INSTAGRAM</small><b>@metagn_ssam</b></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b><span style="display:block;margin-bottom:3px">대표</span>메타바이브 · 김선숙 메타지니쌤</b>
+      <p style="margin-top:8px">AI를 쉽게, 내 일의 힘으로.</p>
+      <nav aria-label="하단 메뉴" style="margin-top:10px">
+        <a href="#about">소개</a><a href="#programs">교육 프로그램</a><a href="#method">교육 방식</a>
+        <a href="#work">활동·콘텐츠</a><a href="#faq">자주 묻는 질문</a><a href="#contact">강의 문의</a>
+      </nav>
+    </div>
+    <div class="biz">
+      <p><span class="bb">메타바이브</span> · 대표 김선숙</p>
+      <p>사업자등록번호 622-95-03875 · 교육서비스업 / 직원 훈련기관</p>
+      <p>경기도 군포시 산본동 · 전국 온·오프라인 교육</p>
+      <p><a href="tel:+821050133497">010-5013-3497</a> · <button type="button" id="copyEmailBtnFooter" aria-label="이메일 주소 metajynii@gmail.com 복사하기" style="background:none;border:none;font:inherit;font-weight:700;color:#d6dcf7;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:40px;display:inline-flex;align-items:center">metajynii@gmail.com</button></p>
+      <p><a href="privacy.html">개인정보처리방침</a></p>
+      <p>© 2026 MetaVibe. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="quickbar" aria-label="빠른 이동">
+  <a class="q1" href="https://open.kakao.com/o/sUXMH7Hi" target="_blank" rel="noopener"><span aria-hidden="true">☁</span> 1:1 상담하기</a>
+  <a class="q2" href="#programs">교육 프로그램</a>
+</div>
+<button type="button" id="toTop" aria-label="맨 위로 이동">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- data ---------- */
+var PROGRAMS=[
+ {no:"01",en:"GENERATIVE AI",icon:"💬",cat:["beginner","pro"],title:"챗GPT 프롬프트 실전 교육",
+  desc:"질문을 잘 만드는 법부터 글쓰기, 강의 준비, 업무 활용까지. 직접 입력하고 고쳐 보며 나에게 맞는 AI 사용법을 익힙니다.",
+  who:"AI 입문자 · 강사 · CEO",link:"https://muse.ai/s/caesgpt-peurompeuteu-siljeon-4760b324-xpp6xixtxaxlxagdv/IFN-2-v0kYpjFoz17AGGoApGVY9TRGMSscTjXlj7M60"},
+ {no:"02",en:"CONTENT DESIGN",icon:"🎨",cat:["pro"],title:"AI × 캔바 콘텐츠 제작",
+  desc:"아이디어를 강의자료, 카드뉴스, 홍보 이미지로 바꿉니다. 기획에서 편집까지 따라 하며 실제로 쓸 콘텐츠를 완성합니다.",
+  who:"강사 · 1인 기업가 · 소상공인",link:"https://metagenie-canva-class.metagn-ssam.chatgpt.site/"},
+ {no:"03",en:"DISCOVERABILITY",icon:"🔎",cat:["pro"],title:"GEO와 발견되는 브랜드",
+  desc:"‘나는 누구이고 무엇을 돕는가’를 명확히 정리합니다. 홈페이지와 질문형 콘텐츠를 통해 AI가 이해하기 쉬운 전문성 구조를 설계합니다.",
+  who:"전문강사 · 개인 브랜드",link:"https://muse.ai/s/geowa-balgyeondoeneun-501b0e16-xnxb6xixtxdxhpexsv/g-kF9fq3yiylaexiQOwhAAB7jxfPowQRSTzW-o3zCp4"},
+ {no:"04",en:"RESPONSIBLE AI",icon:"⚖️",cat:["org","beginner"],title:"쉽게 배우는 AI 윤리",
+  desc:"출처 확인, 개인정보, 저작권과 편향처럼 실제 사용에서 마주치는 문제를 사례로 살펴보고 책임 있는 활용 기준을 익힙니다.",
+  who:"교육기관 · 기업 · 시민 교육",link:"https://muse.ai/s/swibge-baeuneun-ai-yunri-a1450c06-tm6xixtjl1xlfxz/-hzuk8fw4tik9Cvb2eLUjCMtJ3fgnukqBztL5RgYIsA"},
+ {no:"05",en:"DIGITAL CONFIDENCE",icon:"🌱",cat:["beginner"],title:"중장년·시니어 디지털 AI 교육",
+  desc:"화면을 함께 보며 한 단계씩 배웁니다. 생활 속 질문과 콘텐츠 만들기로 작은 성공 경험을 쌓습니다.",
+  who:"초보자 · 중장년 · 시니어",link:"https://muse.ai/s/jungjangnyeon-sinieo-dijiteol-4ff676b0-xzxf6xixtixvxlicxl/DTlf7jPGiy2aZqqDN0CppBONO6eswd_avY2TPSpE6Co"},
+ {no:"06",en:"CUSTOM WORKSHOP",icon:"🧩",cat:["org"],title:"기관·기업 맞춤 실습 워크숍",
+  desc:"참여자의 연령, 경험, 목표에 맞춰 주제와 실습 과제를 조정합니다. 교육 시간과 진행 방식은 문의 후 협의합니다.",
+  who:"기업 · 교육기관 · 단체",link:"https://muse.ai/s/gigwan-gieob-majcum-silseub-f19d2311-xcxf6xixtixsnuxve/11pznnkoLkhTyM6m6tIML8YQefzvkM6u4LozH-tiWSE"}
+];
+var FINDER=[
+ {label:"🌱 AI가 처음이에요",prog:0,why:"질문 만드는 법부터 차근차근, 직접 입력하며 내 손에 익히는 첫걸음 과정이에요."},
+ {label:"🎤 강사로 활동 중이에요",prog:1,why:"강의자료·카드뉴스·홍보 이미지를 AI와 캔바로 빠르게 완성하는 실습 과정이에요."},
+ {label:"💼 CEO · 1인 기업가예요",prog:2,why:"AI가 내 전문성을 이해하고 발견하게 만드는 브랜드 구조를 설계하는 과정이에요."},
+ {label:"🏢 기관·기업 담당자예요",prog:5,why:"참여자 연령과 목표에 맞춰 주제와 실습을 조정하는 맞춤 워크숍이에요."},
+ {label:"🌸 중장년·시니어예요",prog:4,why:"화면을 함께 보며 한 단계씩, 생활 속 질문으로 작은 성공 경험을 쌓는 과정이에요."},
+ {label:"📚 AI 윤리가 궁금해요",prog:3,why:"출처 확인·개인정보·저작권을 사례로 살펴보는 책임 있는 활용 과정이에요."}
+];
+var FAQS=[
+ ["AI를 처음 배우는데 수업을 따라갈 수 있나요?","네. 기본 사용법부터 시작해 직접 입력하고 결과를 수정하는 실습으로 익힙니다. 교육 대상의 경험 수준에 맞춰 속도와 예시를 조정합니다."],
+ ["기업이나 기관에 맞춘 교육도 가능한가요?","가능합니다. 참여자의 AI 경험과 교육 목표를 확인해 주제와 실습 예시를 조정합니다. 일정, 시간, 진행 방식은 별도로 협의합니다."],
+ ["온라인 교육과 현장 교육을 모두 진행하나요?","교육 목적과 참여 환경을 확인한 뒤 온라인 또는 현장 진행 방식을 협의합니다. 실습에 필요한 기기와 계정 준비 사항도 함께 안내합니다."],
+ ["GEO 교육은 무엇을 배우나요?","GEO(생성형 엔진 최적화)는 AI가 사람이나 브랜드의 전문성을 이해할 수 있도록 정보를 명확히 정리하는 접근입니다. 소개 문장, 질문형 콘텐츠, 홈페이지 정보 구조 등을 실습합니다. 특정 검색 노출이나 추천을 보장하는 교육은 아닙니다."]
+];
+
+/* ---------- marquee ---------- */
+var words=["챗GPT 프롬프트","AI × 캔바 콘텐츠","GEO 브랜딩","AI 윤리","중장년·시니어 교육","기관·기업 워크숍","메타바이브(구:메타메신저아카데미)","배움에서 실전으로"];
+var half=words.map(function(w){return "<span>"+w+" <i>✦</i></span>"}).join("");
+$("#marqueeTrack").innerHTML=half+half;
+
+/* ---------- program cards ---------- */
+var grid=$("#programGrid");
+grid.innerHTML=PROGRAMS.map(function(p,i){
+ return '<article class="pcard reveal" data-cat="'+p.cat.join(" ")+'">'+
+  '<div class="no">'+p.no+" / "+p.en+'</div>'+
+  '<div class="icon" aria-hidden="true">'+p.icon+'</div>'+
+  "<h3>"+p.title+"</h3><p>"+p.desc+"</p>"+
+  '<div class="who"><span>'+p.who+'</span>'+
+  (p.link
+    ? '<a class="go" href="'+p.link+'" target="_blank" rel="noopener">과정 자세히 보기 →</a>'
+    : '<a class="go" href="#contact" data-program="'+i+'">과정 자세히 보기 →</a>')+
+  '</div></article>';
+}).join("");
+$$(".pcard").forEach(function(card){
+ card.addEventListener("pointermove",function(e){
+  var r=card.getBoundingClientRect();
+  card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+  card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+ });
+});
+
+/* filters */
+$$(".filter").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  $$(".filter").forEach(function(b){b.classList.remove("on");b.setAttribute("aria-pressed","false")});
+  btn.classList.add("on");btn.setAttribute("aria-pressed","true");
+  var f=btn.getAttribute("data-filter"),shown=0;
+  $$(".pcard").forEach(function(card){
+   var ok=f==="all"||card.getAttribute("data-cat").split(" ").indexOf(f)>-1;
+   card.classList.toggle("hide",!ok);
+   if(ok){shown++;card.classList.remove("pop");void card.offsetWidth;card.classList.add("pop")}
+  });
+  toast(f==="all"?"전체 "+shown+"개 과정을 보여드려요":"맞춤 과정 "+shown+"개를 찾았어요 ✦");
+ });
+});
+
+/* ---------- finder ---------- */
+var chipsBox=$("#finderChips"),resultBox=$("#finderResult");
+chipsBox.innerHTML=FINDER.map(function(f,i){
+ return '<button type="button" class="fchip" data-i="'+i+'" aria-pressed="false" aria-label="'+
+  f.label.replace(/^\S+\s/,"")+'">'+f.label+"</button>";
+}).join("");
+function showFinder(i){
+ var f=FINDER[i],p=PROGRAMS[f.prog];
+ $$(".fchip").forEach(function(c,j){c.classList.toggle("on",j===i);c.setAttribute("aria-pressed",j===i?"true":"false")});
+ resultBox.innerHTML='<div><small>추천 과정 · '+p.no+" / "+p.en+'</small><b><span aria-hidden="true">'+p.icon+"</span> "+p.title+"</b><p>"+f.why+"</p></div>"+
+  '<a class="btn btn-primary" href="#contact" data-program="'+f.prog+'">이 과정으로 문의하기 <span class="arr" aria-hidden="true">↗</span></a>';
+ resultBox.classList.remove("pop");void resultBox.offsetWidth;resultBox.classList.add("pop");
+ bindProgramLinks(resultBox);
+}
+$$(".fchip").forEach(function(c){c.addEventListener("click",function(){showFinder(+c.getAttribute("data-i"))})});
+
+/* ---------- inquiry builder ---------- */
+var selProgram=$("#selProgram"),selAudience=$("#selAudience"),selFormat=$("#selFormat"),inpPeople=$("#inpPeople");
+selProgram.innerHTML=PROGRAMS.map(function(p){return "<option>"+p.title+"</option>"}).join("")+
+ "<option>아직 정하지 않음 · 상담 후 결정</option>";
+function inquiryText(){
+ var lines=["안녕하세요, 메타지니쌤! 강의 문의를 드립니다. 😊","",
+  "• 관심 교육: "+selProgram.value,
+  "• 교육 대상: "+selAudience.value,
+  "• 진행 방식: "+selFormat.value];
+ if(inpPeople.value.trim())lines.push("• 예상 인원·시기: "+inpPeople.value.trim());
+ lines.push("","목적에 맞는 프로그램 제안 부탁드립니다. 감사합니다!");
+ return lines.join("\n");
+}
+function refreshInquiry(){
+ var t=inquiryText(),subject="[강의 문의] "+selProgram.value;
+ $("#inquiryPreview").textContent=t;
+ $("#mailBtn").href="https://mail.google.com/mail/?view=cm&fs=1&to=metajynii@gmail.com&su="+
+  encodeURIComponent(subject)+"&body="+encodeURIComponent(t);
+}
+[selProgram,selAudience,selFormat].forEach(function(el){el.addEventListener("change",refreshInquiry)});
+inpPeople.addEventListener("input",refreshInquiry);
+refreshInquiry();
+/* 복사: 클립보드 API → 구형 방식 폴백. 성공 여부를 정직하게 돌려준다 */
+function copyText(text){
+ function legacy(){
+  var ta=document.createElement("textarea");ta.value=text;
+  ta.style.position="fixed";ta.style.opacity="0";ta.setAttribute("readonly","");
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+  var ok=false;
+  try{ok=document.execCommand("copy")}catch(e){ok=false}
+  document.body.removeChild(ta);
+  return ok;
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  return navigator.clipboard.writeText(text).then(function(){return true},function(){return legacy()});
+ }
+ return Promise.resolve(legacy());
+}
+$("#mailBtn").addEventListener("click",function(){
+ refreshInquiry();copyText(inquiryText());
+ toast("Gmail 작성 화면을 여는 중이에요 ✉️ 받는 사람·제목·내용이 채워져 있어요");
+});
+$("#naverBtn").addEventListener("click",function(){
+ copyText(inquiryText()).then(function(ok){
+  toast(ok
+   ?"문의 문구가 복사됐어요 📋 네이버메일 ‘메일쓰기’에서 받는 사람에 metajynii@gmail.com을 넣고 붙여넣어 주세요"
+   :"자동 복사가 안 됐어요 😢 네이버메일 ‘메일쓰기’에서 받는 사람에 metajynii@gmail.com을 넣고, 위 문의 문구를 복사해 붙여넣어 주세요");
+ });
+});
+
+function bindProgramLinks(scope){
+ $$("[data-program]",scope).forEach(function(a){
+  if(a._bound)return;a._bound=true;
+  a.addEventListener("click",function(){
+   var i=+a.getAttribute("data-program");
+   selProgram.selectedIndex=i;refreshInquiry();
+   toast("‘"+PROGRAMS[i].title+"’ 문의 문구가 준비됐어요 ✍️");
+  });
+ });
+}
+bindProgramLinks(document);
+showFinder(0);
+
+/* copy */
+$("#copyBtn").addEventListener("click",function(){
+ copyText(inquiryText()).then(function(ok){
+  toast(ok?"문의 문구가 복사됐어요! 채널톡에 붙여넣어 주세요 📋"
+          :"자동 복사가 안 됐어요 😢 위 문의 문구를 길게 눌러 복사해 주세요");
+ });
+});
+
+/* copy email address */
+$$("#copyEmailBtn,#copyEmailBtnFooter").forEach(function(btn){btn.addEventListener("click",function(){
+ copyText("metajynii@gmail.com").then(function(ok){
+  toast(ok?"이메일 주소가 복사됐어요! metajynii@gmail.com 📋"
+          :"자동 복사가 안 됐어요 😢 metajynii@gmail.com을 길게 눌러 복사해 주세요");
+ });
+})});
+
+/* ---------- faq ---------- */
+$("#faqList").innerHTML=FAQS.map(function(f,i){
+ return '<div class="faq-item reveal"><button type="button" aria-expanded="false" aria-controls="faqA'+i+'">'+
+  "<span>"+f[0]+'</span><span class="plus" aria-hidden="true">+</span></button>'+
+  '<div class="faq-a" id="faqA'+i+'"><p>'+f[1]+"</p></div></div>";
+}).join("");
+$$(".faq-item").forEach(function(item){
+ var btn=$("button",item),ans=$(".faq-a",item);
+ btn.addEventListener("click",function(){
+  var open=item.classList.contains("open");
+  $$(".faq-item").forEach(function(it){
+   it.classList.remove("open");$(".faq-a",it).style.maxHeight="0px";
+   $("button",it).setAttribute("aria-expanded","false");
+  });
+  if(!open){
+   item.classList.add("open");ans.style.maxHeight=ans.scrollHeight+"px";
+   btn.setAttribute("aria-expanded","true");
+  }
+ });
+});
+
+/* ---------- video ---------- */
+var video=$("#motionVideo"),overlay=$("#playOverlay"),playBtn=$("#playBtn");
+function playVideo(){
+ overlay.classList.add("gone");overlay.classList.remove("paused");
+ /* 포스터 위에 컨트롤 바가 겹치지 않도록 재생을 시작할 때 컨트롤을 붙인다 */
+ if(!video.hasAttribute("controls"))video.setAttribute("controls","");
+ var p=video.play();
+ if(p&&p.catch)p.catch(function(){overlay.classList.remove("gone")});
+ if(document.activeElement===playBtn)video.focus({preventScroll:true});
+}
+overlay.addEventListener("click",function(e){
+ /* 일시정지 상태에서는 가운데 버튼만 받고, 나머지 영역은 영상 컨트롤에 양보 */
+ if(overlay.classList.contains("paused")&&e.target!==playBtn&&!playBtn.contains(e.target))return;
+ playVideo();
+});
+video.addEventListener("play",function(){
+ overlay.classList.add("gone");overlay.classList.remove("paused");
+});
+video.addEventListener("pause",function(){
+ if(video.currentTime>0&&!video.ended){
+  overlay.classList.remove("gone");overlay.classList.add("paused");
+  playBtn.setAttribute("aria-label","영상 이어서 재생하기");
+ }
+});
+video.addEventListener("ended",function(){
+ overlay.classList.remove("gone","paused");
+ playBtn.setAttribute("aria-label","영상 다시 재생하기");
+ if(!video.hasAttribute("controls"))video.setAttribute("controls","");
+});
+
+/* 크게 열기: 영상 파일 주소로 이동하면 공개 링크에서 unauthorized가 떠서,
+   페이지 안에서 전체화면으로 재생하고, 막히면 화면을 가득 채우는 확대 보기로 연다 */
+var shell=$("#videoShell"),openLargeBtn=$("#openLargeBtn"),videoCloseBtn=$("#videoCloseBtn");
+var pendingLarge=false;
+function openTheater(){
+ if(shell.classList.contains("theater"))return;
+ shell.classList.add("theater");
+ document.body.classList.add("theater-open");
+ videoCloseBtn.focus({preventScroll:true});
+}
+function closeTheater(){
+ /* 전체화면에서도 ✕ 로 닫을 수 있게 두 상태를 모두 정리한다 */
+ pendingLarge=false;
+ var fs=document.fullscreenElement||document.webkitFullscreenElement;
+ if(fs){
+  var ex=document.exitFullscreen||document.webkitExitFullscreen;
+  if(ex){try{ex.call(document)}catch(e){}}
+ }
+ if(!shell.classList.contains("theater"))return;
+ shell.classList.remove("theater");
+ document.body.classList.remove("theater-open");
+ openLargeBtn.focus({preventScroll:true});
+}
+document.addEventListener("fullscreenchange",function(){
+ if(!document.fullscreenElement)openLargeBtn.focus({preventScroll:true});
+});
+videoCloseBtn.addEventListener("click",closeTheater);
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape")closeTheater();
+});
+document.addEventListener("fullscreenchange",function(){
+ if(document.fullscreenElement)pendingLarge=false;
+});
+document.addEventListener("fullscreenerror",function(){
+ if(pendingLarge){pendingLarge=false;openTheater()}
+});
+openLargeBtn.addEventListener("click",function(){
+ playVideo();
+ var req=shell.requestFullscreen||shell.webkitRequestFullscreen;
+ if(req){
+  pendingLarge=true;
+  try{
+   var r=req.call(shell);
+   if(r&&r.catch)r.catch(function(){if(pendingLarge){pendingLarge=false;openTheater()}});
+  }catch(e){pendingLarge=false;openTheater();return}
+  /* 전체화면이 조용히 막히는 환경 대비 */
+  setTimeout(function(){
+   if(pendingLarge&&!document.fullscreenElement&&!document.webkitFullscreenElement){
+    pendingLarge=false;openTheater();
+   }
+  },800);
+ }else if(video.webkitEnterFullscreen){
+  try{video.webkitEnterFullscreen()}catch(e){openTheater()}
+ }else{
+  openTheater();
+ }
+});
+
+/* ---------- nav / menu / progress / top ---------- */
+var header=$("#header"),menuBtn=$("#menuBtn");
+menuBtn.addEventListener("click",function(){
+ var open=header.classList.toggle("open");
+ menuBtn.setAttribute("aria-expanded",open?"true":"false");
+ menuBtn.textContent=open?"✕":"☰";
+ menuBtn.setAttribute("aria-label",open?"메뉴 닫기":"메뉴 열기");
+});
+$$("#mobileMenu a").forEach(function(a){a.addEventListener("click",function(){
+ header.classList.remove("open");menuBtn.textContent="☰";menuBtn.setAttribute("aria-expanded","false");
+})});
+var toTop=$("#toTop"),progress=$("#progress");
+function onScroll(){
+ var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(h>0?(y/h*100):0)+"%";
+ toTop.classList.toggle("show",y>700);
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})});
+
+/* scrollspy */
+var spy=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){
+   $$("[data-spy]").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-spy")===en.target.id)});
+  }
+ });
+},{rootMargin:"-38% 0px -55% 0px"});
+["about","programs","method","work","channels"].forEach(function(id){
+ var el=document.getElementById(id);if(el)spy.observe(el);
+});
+
+/* reveal */
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+},{threshold:.12});
+$$(".reveal").forEach(function(el){io.observe(el)});
+setTimeout(function(){$$(".reveal").forEach(function(el){el.classList.add("in")})},6000);
+
+/* counters: HTML 초기값이 최종 수치라 JS가 없어도 그대로 보인다 */
+if(!reduced){
+ var cio=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+   if(!en.isIntersecting)return;cio.unobserve(en.target);
+   var target=+en.target.getAttribute("data-count"),t0=null;
+   function tick(ts){
+    if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);
+    en.target.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(tick);
+   }
+   requestAnimationFrame(tick);
+  });
+ },{threshold:.5});
+ $$("[data-count]").forEach(function(el){el.textContent="0";cio.observe(el)});
+ /* 화면에 들어오지 않아도 최종 수치가 남도록 안전장치 */
+ setTimeout(function(){
+  $$("[data-count]").forEach(function(el){
+   cio.unobserve(el);el.textContent=el.getAttribute("data-count");
+  });
+ },5000);
+}
+
+/* 새 창 링크 안내 (스크린리더용) */
+$$('a[target="_blank"]').forEach(function(a){
+ var s=document.createElement("span");s.className="sr-only";s.textContent=" (새 창에서 열림)";
+ a.appendChild(s);
+});
+
+/* magnetic buttons (desktop pointer only) */
+if(window.matchMedia("(pointer:fine)").matches&&!reduced){
+ $$(".magnetic").forEach(function(el){
+  el.addEventListener("pointermove",function(e){
+   var r=el.getBoundingClientRect();
+   el.style.transform="translate("+((e.clientX-r.left-r.width/2)*.14)+"px,"+((e.clientY-r.top-r.height/2)*.22-3)+"px)";
+  });
+  el.addEventListener("pointerleave",function(){el.style.transform=""});
+ });
+}
+
+/* toast */
+var toastTimer;
+function toast(msg){
+ var t=$("#toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600);
+}
+})();
+</script>
+</body>
+</html>
