@@ -34,7 +34,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:110;backdrop-filter:blur(16px);-w
   font-weight:900;font-size:22px;color:#141033;box-shadow:0 8px 24px rgba(139,92,246,.45);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .brand:hover .mark{transform:rotate(-8deg) scale(1.08)}
 .brand b{font-size:16.5px;letter-spacing:-.02em;display:block;line-height:1.25}
-.brand small{font-size:9.5px;letter-spacing:.24em;color:var(--mut);font-weight:700}
+.brand small{font-size:10.5px;letter-spacing:.02em;color:var(--mut);font-weight:700}
 .nav nav{display:flex;gap:4px}
 .nav nav a{padding:11px 13px;border-radius:99px;font-weight:700;font-size:15px;color:#dfe4ff;transition:.25s}
 .nav nav a:hover{background:rgba(167,139,250,.16);color:#fff}
@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + var(--bottom-
   :root{--nav-h:64px}
   .nav nav,.btn-nav{display:none}
   #menuBtn{display:grid;place-items:center}
-  .brand small{display:none}
+  .brand small{font-size:9.5px;letter-spacing:.01em}
   .foot{flex-direction:column;gap:18px}
   .foot .biz{text-align:left}
   section{padding:64px 0}
