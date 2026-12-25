@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시즌 요소 메타데이터 생성기</title>
+<meta name="claude:search" content="미리캔버스 디자인허브와 툴디에 시즌 요소를 올릴 때 쓰는 메타데이터 생성 도구입니다. 주제 프리셋, 계절, 색상, 스타일을 고르면 한글·영문 제목, 검색 태그 15개, 추천 분류, 투명 PNG 체크리스트가 만들어지고 항목마다 복사할 수 있습니다. 보라색 큰 글씨 화면이며 저작권·상표 위험어와 과장 표현을 경고 배지로 보여 줍니다. 스톡 요소 키워드 생성기, 태그 추천기라고도 부를 수 있습니다.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F4FF,#14102a);--ink:light-dark(#1c1533,#eeeaff);--soft:light-dark(#5a5275,#b9b0d8);
+--card:light-dark(#ffffff,#211a3e);--line:light-dark(#ddd6f7,#3a3063);--p:#5B2BD9;--pt:light-dark(#5B2BD9,#ad93ff);
+--pl:light-dark(#ece6ff,#2e2457);--warn:light-dark(#fff1e0,#3d2a12);--warnInk:light-dark(#8a4600,#ffc27a);
+--bad:light-dark(#ffe4e6,#43161d);--badInk:light-dark(#a3122a,#ff9aa8);--ok:light-dark(#e3f6ea,#123224);--okInk:light-dark(#11663a,#8fe0b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+header{background:var(--p);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header .wrap{padding-block:22px 20px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 6px;font-weight:800}
+header p{margin:0;font-size:18px;opacity:.92}
+h2{font-size:22px;margin:0 0 12px;line-height:1.3}
+h3{font-size:19px;margin:0 0 8px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:20px}
+@media(min-width:900px){main.wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}#ctrl{position:sticky;top:16px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:18px}
+@media(min-width:520px){.presets{grid-template-columns:minmax(0,1fr)}}
+.presets label{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-weight:700;line-height:1.3}
+.presets input{position:absolute;opacity:0;pointer-events:none}
+.presets label:has(input:checked){border-color:var(--p);background:var(--pl);color:var(--pt)}
+.presets label:has(input:focus-visible){outline:3px solid var(--p);outline-offset:2px}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid currentColor}
+.pn{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+select,input[type=text],textarea{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px}
+textarea{resize:vertical;line-height:1.55}
+select:focus,input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--p);outline-offset:1px;border-color:var(--p)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:520px){.seg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-weight:700}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--p);border-color:var(--p);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--p);outline-offset:2px}
+.hint{color:var(--soft);font-size:16px;margin:6px 0 0}
+button{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--p);background:var(--p);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--pt)}
+.preview{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}
+.tile{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:conic-gradient(#d9d9d9 25%,#fff 0 50%,#d9d9d9 0 75%,#fff 0) 0 0/20px 20px;display:grid;place-items:center}
+.blob{width:66%;aspect-ratio:1;border-radius:44% 56% 50% 50%/52% 46% 54% 48%;box-shadow:0 0 0 0 transparent}
+.blob.sticker{outline:6px solid #fff;outline-offset:-1px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.blob.d3{box-shadow:inset -10px -12px 18px rgba(0,0,0,.28),inset 8px 8px 14px rgba(255,255,255,.45),0 10px 14px rgba(0,0,0,.18)}
+.blob.water{opacity:.78;filter:blur(1.5px);border-radius:48% 52% 41% 59%/55% 44% 56% 45%}
+.preview b{font-size:22px;display:block;line-height:1.3}
+.preview span{color:var(--soft);font-size:16px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:16px;font-weight:700;line-height:1.3}
+.badge.ok{background:var(--ok);color:var(--okInk)}
+.badge.ip{background:var(--bad);color:var(--badInk)}
+.badge.hype{background:var(--warn);color:var(--warnInk)}
+.out{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.out:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.oh h3{margin:0}
+.count{font-size:16px;color:var(--soft);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{background:var(--pl);color:var(--pt);border-radius:10px;padding:3px 10px;font-size:16px;font-weight:600}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{border-bottom:1px dashed var(--line)}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+ul.check input{width:24px;height:24px;margin-top:4px;flex:none;accent-color:var(--p)}
+ul.check small{display:block;color:var(--soft);font-size:16px}
+.bar{height:12px;background:var(--pl);border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--p);width:0;transition:width .2s}
+.src{font-size:16px;color:var(--soft);margin-top:12px}
+.src a{color:var(--pt)}
+.allbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:17px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.logo{position:fixed;right:14px;bottom:14px;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;box-shadow:0 4px 14px rgba(40,20,100,.16);font-weight:800;font-size:17px;color:var(--pt);letter-spacing:-.01em;z-index:5}
+.logo svg{width:26px;height:26px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>시즌 요소 메타데이터 생성기</h1>
+<p>미리캔버스 디자인허브·툴디에 요소를 올릴 때 제목, 태그 15개, 분류, 투명 PNG 체크리스트를 한 번에 준비해요.</p>
+</div></header>
+
+<main class="wrap">
+<section id="ctrl" aria-label="선택">
+<h2>1. 주제 프리셋</h2>
+<div class="presets" id="presets" role="radiogroup" aria-label="주제 프리셋"></div>
+
+<h2>2. 세부 선택</h2>
+<label class="f" for="motif">그릴 요소</label>
+<select id="motif"></select>
+<div class="row2">
+<div><label class="f" for="season">계절</label><select id="season"></select></div>
+<div><label class="f" for="color">대표 색상</label><select id="color"></select></div>
+</div>
+<span class="f" style="display:block;font-weight:700;margin:14px 0 6px">스타일</span>
+<div class="seg" id="styles" role="radiogroup" aria-label="스타일"></div>
+<label class="f" for="memo">추가 키워드 (선택, 쉼표로 구분)</label>
+<input type="text" id="memo" placeholder="예: 가족, 할머니, 손글씨">
+<p class="hint">브랜드·캐릭터 이름이나 과장 표현은 태그에서 자동으로 빠지고 경고 배지로 알려 드려요.</p>
+<label class="f" for="uid">미리캔버스 계정 ID (파일명용, 선택)</label>
+<input type="text" id="uid" placeholder="이메일 @ 앞부분" autocomplete="off">
+</section>
+
+<section id="result" aria-label="결과">
+<div class="preview">
+<div class="tile" aria-hidden="true"><div class="blob" id="blob"></div></div>
+<div><b id="pvTitle"></b><span id="pvSub"></span></div>
+</div>
+<div class="badges" id="badges" aria-live="polite"></div>
+
+<div class="out">
+<div class="oh"><h3>등록용 제목 (한글)</h3><span class="count" id="cKo"></span><button class="ghost" data-copy="tKo">복사</button></div>
+<textarea id="tKo" rows="2" aria-label="한글 제목"></textarea>
+</div>
+<div class="out">
+<div class="oh"><h3>등록용 제목 (영문)</h3><span class="count" id="cEn"></span><button class="ghost" data-copy="tEn">복사</button></div>
+<textarea id="tEn" rows="2" aria-label="영문 제목"></textarea>
+</div>
+<div class="out">
+<div class="oh"><h3>검색 태그 15개</h3><span class="count" id="cTag"></span><button class="ghost" data-copy="tTag">복사</button></div>
+<textarea id="tTag" rows="3" aria-label="한글 태그"></textarea>
+<div class="tags" id="tagChips"></div>
+</div>
+<div class="out">
+<div class="oh"><h3>영문 태그 15개</h3><span class="count" id="cTagEn"></span><button class="ghost" data-copy="tTagEn">복사</button></div>
+<textarea id="tTagEn" rows="3" aria-label="영문 태그"></textarea>
+</div>
+<div class="out">
+<div class="oh"><h3>추천 분류</h3><button class="ghost" data-copy="tCat">복사</button></div>
+<textarea id="tCat" rows="4" aria-label="추천 분류"></textarea>
+<p class="hint">실제 분류 이름은 등록 화면의 선택지에 맞춰 골라 주세요.</p>
+</div>
+<div class="out">
+<div class="oh"><h3>파일명</h3><button class="ghost" data-copy="tFile">복사</button></div>
+<textarea id="tFile" rows="1" aria-label="파일명"></textarea>
+</div>
+<div class="out">
+<div class="oh"><h3>투명 PNG 체크리스트</h3><span class="count" id="cChk"></span><button class="ghost" data-copy="chkText">복사</button></div>
+<div class="bar"><i id="chkBar"></i></div>
+<ul class="check" id="chk"></ul>
+<p class="src">규격 출처: 미리캔버스 디자인허브 도움말 <a href="https://miri-design.zendesk.com/hc/ko/articles/48243013800729">요소등록 사전준비. 요소 규격 및 파일명</a> (2026년 12월 확인). 툴디는 공개된 등록 규격을 찾지 못해 미리캔버스 기준으로 적었어요.</p>
+</div>
+
+<div class="allbtn">
+<button id="copyAll">전체 복사</button>
+<button class="ghost" id="shuffle">태그 순서 바꾸기</button>
+<button class="ghost" id="reset">처음 값으로</button>
+</div>
+</section>
+</main>
+
+<div id="toast" role="status"></div>
+<div class="logo" aria-label="metagenie">
+<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#5B2BD9"/><path d="M16 6l2.4 6.6L25 15l-6.6 2.4L16 24l-2.4-6.6L7 15l6.6-2.4z" fill="#fff"/></svg>
+metagenie
+</div>
+
+<script>
+{
+const PRESETS=[
+{id:'seollal',name:'2027 정미년 설날·새해 연하장',short:'설날',ko:'2027 정미년 설날',en:'Lunar New Year 2027',season:'winter',color:'red',style:'water',
+ motifs:[['복주머니','Lucky Pouch',['복주머니','복']],['양 캐릭터','Sheep Character',['양','양띠','동물']],['떡국','Tteokguk Rice Cake Soup',['떡국','음식']],['세뱃돈 봉투','New Year Money Envelope',['세뱃돈','봉투']],['한복','Hanbok',['한복','한국전통']],['매화','Plum Blossom',['매화','꽃']],['연날리기','Kite Flying',['연','민속놀이']],['윷놀이','Yut Board Game',['윷놀이','민속놀이']]],
+ tags:['설날','새해','연하장','2027','정미년','양띠','새해인사','명절','신년','전통','새해복','구정'],
+ tagsEn:['Lunar New Year','Seollal','New Year','2027','Year of the Sheep','greeting card','Korean traditional','holiday','new year greeting','festive'],
+ cat:['시즌·이벤트 > 설날·새해','전통·한국 > 명절','쓰임 > 연하장·새해 인사 카드']},
+{id:'winter',name:'겨울 눈꽃·한파',short:'겨울',ko:'겨울 한파',en:'Winter Cold Season',season:'winter',color:'sky',style:'flat',
+ motifs:[['눈꽃','Snowflake',['눈꽃','결정']],['눈사람','Snowman',['눈사람','눈놀이']],['털모자','Knit Hat',['털모자','방한용품']],['벙어리장갑','Mittens',['장갑','방한용품']],['머플러','Scarf',['머플러','목도리']],['고드름','Icicle',['고드름','얼음']],['핫팩','Hand Warmer',['핫팩','따뜻함']],['군고구마','Roasted Sweet Potato',['군고구마','겨울간식']]],
+ tags:['겨울','눈꽃','한파','눈','추위','겨울철','방한','12월','1월','2월','따뜻한','겨울풍경'],
+ tagsEn:['winter','snowflake','cold wave','snow','cold','winter season','cozy','December','January','warm'],
+ cat:['시즌·이벤트 > 겨울','자연·날씨 > 눈·추위','쓰임 > 공지·안내 카드']},
+{id:'love',name:'발렌타인·화이트데이',short:'기념일',ko:'발렌타인·화이트데이',en:"Valentine's Day and White Day",season:'winter',color:'pink',style:'sticker',
+ motifs:[['하트','Heart',['하트','마음']],['초콜릿','Chocolate',['초콜릿','달콤한']],['사탕','Candy',['사탕','캔디']],['선물상자','Gift Box',['선물상자','포장']],['꽃다발','Flower Bouquet',['꽃다발','꽃']],['러브레터','Love Letter',['편지','고백']],['리본','Ribbon',['리본','포장']],['마카롱','Macaron',['마카롱','디저트']]],
+ tags:['발렌타인데이','화이트데이','사랑','고백','하트','선물','2월','3월','커플','감사','기념일','마음전하기'],
+ tagsEn:["Valentine's Day",'White Day','love','confession','heart','gift','February','March','couple','thanks'],
+ cat:['시즌·이벤트 > 발렌타인·화이트데이','감정·관계 > 사랑·감사','쓰임 > 메시지 카드·SNS']},
+{id:'spring',name:'봄 벚꽃·입학',short:'봄',ko:'봄 입학 시즌',en:'Spring School Start Season',season:'spring',color:'pink',style:'water',
+ motifs:[['벚꽃','Cherry Blossom',['벚꽃','꽃잎']],['벚꽃나무','Cherry Blossom Tree',['벚꽃나무','나무']],['책가방','School Bag',['책가방','학용품']],['입학 꽃다발','School Entrance Bouquet',['꽃다발','축하']],['새싹','Sprout',['새싹','성장']],['연필','Pencil',['연필','학용품']],['병아리','Chick',['병아리','동물']],['개나리','Forsythia',['개나리','봄꽃']]],
+ tags:['봄','벚꽃','입학','새학기','개학','3월','4월','꽃놀이','신학기','봄꽃','학교','축하'],
+ tagsEn:['spring','cherry blossom','school start','new semester','back to school','March','April','flower','school','congratulations'],
+ cat:['시즌·이벤트 > 봄','교육·학교 > 입학·새학기','자연 > 꽃·식물']},
+{id:'senior',name:'5060 생활·카페 아이콘',short:'생활',ko:'5060 생활',en:'Active Senior Daily Life',season:'all',color:'beige',style:'flat',
+ motifs:[['커피잔','Coffee Cup',['커피','카페']],['찻잔','Tea Cup',['차','티타임']],['돋보기안경','Reading Glasses',['안경','독서']],['스마트폰','Smartphone',['스마트폰','디지털']],['산책 운동화','Walking Shoes',['산책','걷기']],['화분','Plant Pot',['화분','반려식물']],['장바구니','Shopping Basket',['장보기','장바구니']],['라디오','Radio',['라디오','취미']]],
+ tags:['5060','시니어','중장년','생활','일상','카페','아이콘','액티브시니어','취미','여가','디지털배움','건강한일상'],
+ tagsEn:['active senior','middle aged','daily life','lifestyle','cafe','icon','hobby','leisure','digital learning','everyday'],
+ cat:['생활·일상 > 카페·여가','사람·세대 > 시니어·중장년','쓰임 > 강의 자료·안내문 아이콘']}];
+const SEASONS={spring:['봄','spring'],summer:['여름','summer'],autumn:['가을','autumn'],winter:['겨울','winter'],all:['사계절','all season']};
+const COLORS={red:['빨간','red','빨강','#E0383E'],pink:['분홍','pink','분홍색','#F27BA5'],orange:['주황','orange','주황색','#F28C28'],gold:['금색','gold','골드','#D4A22B'],green:['초록','green','초록색','#3FA45B'],sky:['하늘색','sky blue','하늘색','#5DB7E8'],blue:['파란','blue','파랑','#2F5BD3'],purple:['보라','purple','보라색','#5B2BD9'],white:['흰','white','흰색','#F4F4F4'],beige:['베이지','beige','베이지','#D9C2A0'],brown:['갈색','brown','갈색','#8A5A36'],pastel:['파스텔','pastel','파스텔','#C9B8F5']};
+const STYLES={water:['수채화','Watercolor',['수채화','손그림','감성'],['watercolor','hand drawn']],d3:['3D','3D',['3D','입체','클레이'],['3D','clay style']],flat:['플랫','Flat',['플랫','심플','미니멀'],['flat','simple']],sticker:['스티커','Sticker',['스티커','다꾸','귀여운'],['sticker','cute']]};
+const IP=['디즈니','미키마우스','미키','미니마우스','마블','픽사','겨울왕국','엘사','올라프','카카오','카카오프렌즈','라이언','춘식이','어피치','네이버','라인프렌즈','브라운앤프렌즈','산리오','헬로키티','쿠로미','마이멜로디','시나모롤','포켓몬','피카츄','피카추','짱구','뽀로로','핑크퐁','아기상어','스누피','미피','지브리','토토로','도라에몽','레고','바비인형','스타벅스','나이키','아디다스','샤넬','구찌','루이비통','코카콜라','맥도날드','애플','아이폰','갤럭시','삼성','유튜브','인스타그램','BTS','방탄소년단','블랙핑크','올림픽','월드컵','빼빼로',
+ 'disney','mickey','marvel','pixar','frozen','kakao','naver','line friends','sanrio','hello kitty','kuromi','pokemon','pikachu','snoopy','peanuts','miffy','ghibli','totoro','doraemon','lego','barbie','starbucks','nike','adidas','chanel','gucci','louis vuitton','coca-cola','mcdonald','apple','iphone','galaxy','samsung','youtube','instagram','olympic','world cup'];
+const HYPE=['최고','최초','최상','최강','1위','넘버원','완벽','100%','무조건','대박','역대급','유일','국내최초','세계최초','공식','정품','특가','할인','무료','고퀄','초고화질','No.1','best','perfect','free','official','number one'];
+const BASE_KO=['일러스트','요소','꾸미기','카드','디자인'];
+const BASE_EN=['illustration','element','decoration','card','design'];
+const $=id=>document.getElementById(id);
+const DEF={preset:'seollal',motif:0,season:'winter',color:'red',style:'water',memo:'',uid:'',checks:{},seed:0};
+let st;
+try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem('elmeta')||'{}'))}catch(e){st={...DEF}}
+const P=()=>PRESETS.find(p=>p.id===st.preset)||PRESETS[0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+const find=(text,list)=>{const t=norm(text);return [...new Set(list.filter(w=>t.includes(norm(w))))]};
+const clean=w=>!find(w,IP).length&&!find(w,HYPE).length;
+
+$('presets').innerHTML=PRESETS.map(p=>`<label><input type="radio" name="preset" value="${p.id}" id="p-${p.id}"><span class="dot" style="background:${COLORS[p.color][3]}"></span><span class="pn">${esc(p.name).split('·').join('·<wbr>')}</span></label>`).join('');
+$('styles').innerHTML=Object.entries(STYLES).map(([k,s])=>`<label><input type="radio" name="style" value="${k}" id="s-${k}">${s[0]}</label>`).join('');
+$('season').innerHTML=Object.entries(SEASONS).map(([k,s])=>`<option value="${k}">${s[0]}</option>`).join('');
+$('color').innerHTML=Object.entries(COLORS).map(([k,c])=>`<option value="${k}">${c[2]}</option>`).join('');
+
+function ymd(){const d=new Date();return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+function rot(a,n){if(!a.length)return a;n%=a.length;return a.slice(n).concat(a.slice(0,n))}
+function pick15(list){const out=[];for(const w of list){const t=w.trim();if(!t||!clean(t))continue;if(out.some(o=>norm(o)===norm(t)))continue;out.push(t);if(out.length===15)break}return out}
+
+function checklist(){
+ const p=P(),s=st.style;
+ const items=[
+ ['PNG 형식으로 저장했어요','PNG 요소는 PNG 확장자만 받아요'],
+ ['배경이 투명해요','흰 배경이 남지 않았는지 어두운 바탕 위에 올려 확인'],
+ ['짧은 쪽이 700px 이상이에요','가장 짧은 축 기준, 최대 9800px'],
+ ['해상도 120dpi 이상이에요','PNG 요소 최소 해상도'],
+ ['파일 용량이 50MB 이하예요','PNG 요소 최대 용량'],
+ ['그림 둘레 여백을 잘라 냈어요','대지를 그림 크기에 맞춰 크롭'],
+ ['파일명을 규칙대로 바꿨어요','uni_등록날짜_계정ID_번호'],
+ ['색만 바꾼 같은 그림은 따로 올리지 않아요','한 그림의 색상 변형은 하나로 정리'],
+ ['브랜드·캐릭터·로고가 들어가지 않았어요','상표나 남의 캐릭터를 닮지 않게'],
+ ['제목과 태그에 과장 표현이 없어요','최고, 1위, 무료 같은 말 빼기']];
+ if(s==='water')items.push(['번진 가장자리의 반투명 픽셀이 깨끗해요','종이 질감·회색 테두리가 남지 않게']);
+ if(s==='d3')items.push(['그림자가 잘리지 않고 투명하게 빠졌어요','바닥 그림자 범위까지 여백 확인']);
+ if(s==='flat')items.push(['색을 바꿔 쓰게 하려면 SVG로도 준비했어요','SVG 요소는 150KB 이하, 최대 6000px']);
+ if(s==='sticker')items.push(['흰 테두리 두께가 고르고 바깥은 투명해요','테두리 밖 흰 픽셀 정리']);
+ if(p.id==='seollal')items.push(['연도 표기(2027)가 그림 안 글자와 맞아요','그림 속 글자와 제목 연도 일치']);
+ return items;
+}
+
+function render(){
+ const p=P(),m=p.motifs[st.motif]||p.motifs[0],se=SEASONS[st.season],c=COLORS[st.color],sy=STYLES[st.style];
+ document.querySelector(`#p-${p.id}`).checked=true;
+ document.querySelector(`#s-${st.style}`).checked=true;
+ $('motif').innerHTML=p.motifs.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('');
+ $('motif').value=String(st.motif);$('season').value=st.season;$('color').value=st.color;
+ if($('memo').value!==st.memo)$('memo').value=st.memo;if($('uid').value!==st.uid)$('uid').value=st.uid;
+ const memo=st.memo.split(/[,，]/).map(w=>w.trim()).filter(Boolean);
+ const memoOk=memo.filter(clean);
+ const addSeason=st.season!==p.season&&st.season!=='all'&&!p.ko.includes(se[0]);
+ const cap=s=>s.replace(/\b[a-z]/g,x=>x.toUpperCase());
+ const ko=`${p.ko} ${addSeason?se[0]+' ':''}${c[0]} ${sy[0]} ${m[0]} 일러스트`.replace(/\s+/g,' ').trim();
+ const en=`${sy[1]} ${cap(c[1])} ${m[1]} Illustration for ${p.en}${addSeason?', '+cap(se[1]):''}`;
+ const tagsKo=pick15([m[0],...m[2],...memoOk,...rot(p.tags,st.seed),se[0],c[2],...sy[2],...BASE_KO,...p.tags]);
+ const tagsEn=pick15([m[1].toLowerCase(),...rot(p.tagsEn,st.seed),se[1],c[1],...sy[3],...BASE_EN,'season','event','png']);
+ const type=st.style==='flat'?'PNG 요소 (색 변경용으로는 SVG 요소도 가능)':'PNG 요소';
+ const cat=[`콘텐츠 유형: ${type}`,...p.cat.map(x=>'주제 분류: '+x),`계절: ${se[0]}`].join('\n');
+ const file=`uni_${ymd()}_${st.uid.trim()||'계정ID'}_01.png`;
+ $('tKo').value=ko;$('tEn').value=en;$('tTag').value=tagsKo.join(', ');$('tTagEn').value=tagsEn.join(', ');$('tCat').value=cat;$('tFile').value=file;
+ $('tagChips').innerHTML=tagsKo.map(t=>`<span>${esc(t)}</span>`).join('');
+ $('cTag').textContent=tagsKo.length+'개';$('cTagEn').textContent=tagsEn.length+'개';
+ const blob=$('blob');blob.className='blob '+st.style;blob.style.background=c[3];
+ $('pvTitle').textContent=m[0];$('pvSub').textContent=`${p.short} · ${se[0]} · ${c[2]} · ${sy[0]}`;
+ const items=checklist();
+ $('chk').innerHTML=items.map((it,i)=>`<li><label><input type="checkbox" id="ck-${i}" data-k="${esc(it[0])}" ${st.checks[it[0]]?'checked':''}><span>${esc(it[0])}<small>${esc(it[1])}</small></span></label></li>`).join('');
+ counts();badges(memo);save();
+}
+function counts(){
+ $('cKo').textContent=$('tKo').value.length+'자';$('cEn').textContent=$('tEn').value.length+'자';
+ const boxes=[...document.querySelectorAll('#chk input')],n=boxes.filter(b=>b.checked).length;
+ $('cChk').textContent=`${n} / ${boxes.length}`;$('chkBar').style.width=(boxes.length?n/boxes.length*100:0)+'%';
+}
+function badges(memoList){
+ const text=[st.memo,$('tKo').value,$('tEn').value,$('tTag').value,$('tTagEn').value].join(' ');
+ const ip=find(text,IP),hy=find(text,HYPE);
+ const removed=(memoList||[]).filter(w=>!clean(w));
+ let h='';
+ if(ip.length)h+=`<span class="badge ip">저작권·상표 주의: ${esc(ip.join(', '))}</span>`;
+ if(hy.length)h+=`<span class="badge hype">과장·금지 표현: ${esc(hy.join(', '))}</span>`;
+ if(removed.length)h+=`<span class="badge hype">태그에서 뺀 말: ${esc(removed.join(', '))}</span>`;
+ if(!h)h='<span class="badge ok">위험어·과장 표현 없음</span>';
+ $('badges').innerHTML=h;
+}
+function save(){try{localStorage.setItem('elmeta',JSON.stringify(st))}catch(e){}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
+function chkText(){return [...document.querySelectorAll('#chk input')].map(b=>(b.checked?'☑ ':'☐ ')+b.dataset.k).join('\n')}
+function getText(id){return id==='chkText'?chkText():$(id).value}
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}
+function copy(t){
+ const done=()=>toast('복사했어요');
+ const fail=()=>{if(fallbackCopy(t))done();else toast('글자를 길게 눌러 직접 복사해 주세요')};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fail);return}}catch(e){}
+ fail();
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='preset'){const p=PRESETS.find(x=>x.id===t.value);st.preset=p.id;st.motif=0;st.season=p.season;st.color=p.color;st.style=p.style;st.seed=0;render()}
+ else if(t.name==='style'){st.style=t.value;render()}
+ else if(t.id==='motif'){st.motif=+t.value;render()}
+ else if(t.id==='season'){st.season=t.value;render()}
+ else if(t.id==='color'){st.color=t.value;render()}
+ else if(t.closest('#chk')){st.checks[t.dataset.k]=t.checked;counts();save()}
+});
+let memoTimer;
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='memo'||t.id==='uid'){st[t.id]=t.value;clearTimeout(memoTimer);memoTimer=setTimeout(render,250)}
+ else if(t.tagName==='TEXTAREA'){counts();badges()}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.copy)copy(getText(b.dataset.copy));
+ else if(b.id==='copyAll')copy([`[한글 제목]\n${$('tKo').value}`,`[영문 제목]\n${$('tEn').value}`,`[태그]\n${$('tTag').value}`,`[영문 태그]\n${$('tTagEn').value}`,`[추천 분류]\n${$('tCat').value}`,`[파일명]\n${$('tFile').value}`,`[체크리스트]\n${chkText()}`].join('\n\n'));
+ else if(b.id==='shuffle'){st.seed=(st.seed||0)+3;render();toast('태그 순서를 바꿨어요')}
+ else if(b.id==='reset'){const p=P();st.motif=0;st.season=p.season;st.color=p.color;st.style=p.style;st.memo='';st.seed=0;render()}
+});
+const h=window.claude&&window.claude.hot;
+if(h&&h.snapshot)h.snapshot(()=>st);
+const start=d=>{if(d&&d.preset)st=Object.assign({},DEF,d);render()};
+if(h&&h.ready)h.ready(start);else start(null);
+}
+</script>
+</body>
+</html>
